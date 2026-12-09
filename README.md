@@ -1,5 +1,6 @@
 # workflows
 
+[![workflows](https://github.com/grabreu/workflows/actions/workflows/workflows.yml/badge.svg?branch=main)](https://github.com/grabreu/workflows/actions/workflows/workflows.yml)
 [![License](https://img.shields.io/github/license/grabreu/workflows)](LICENSE)
 
 Reusable GitHub Actions workflows for my projects.
