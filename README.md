@@ -8,11 +8,10 @@ Decisions are recorded in [`docs/adr`](docs/adr).
 
 ## Workflows
 
-| Workflow           | What                                                     | Inputs              |
-| ------------------ | -------------------------------------------------------- | ------------------- |
-| `dotnet-build.yml` | Restore, format check, build and test of a .NET solution | `working-directory` |
-
-`dotnet-build.yml` reads the SDK version from `global.json` in the working directory.
+| Workflow           | What                                                     | Inputs                       |
+| ------------------ | -------------------------------------------------------- | ---------------------------- |
+| `dotnet-build.yml` | Restore, format check, build and test of a .NET solution | `working-directory`          |
+| `ghcr-push.yml`    | Build a Docker image and push it to GHCR                 | `working-directory`, `image` |
 
 ## Usage
 
