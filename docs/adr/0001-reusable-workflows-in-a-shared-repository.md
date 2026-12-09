@@ -16,5 +16,3 @@ Keep the reusable workflows in this repository, one file per `<technology>-<acti
 - A fix to a shared step is made once.
 - A change reaches a repository only when its SHA is bumped.
 - Renaming a workflow or changing its inputs, secrets or job names breaks every caller until it is updated.
-- TODO: confirm that Dependabot bumps the pinned SHA in the callers.
-- TODO: confirm that the callers' Actions settings allow `grabreu/workflows`.
