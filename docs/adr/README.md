@@ -5,3 +5,4 @@ Accepted ADRs are not edited; supersede them with a new one.
 
 | ADR | Title | Status |
 | --- | ----- | ------ |
+| [0001](0001-reusable-workflows-in-a-shared-repository.md) | Reusable workflows in a shared repository | accepted |
