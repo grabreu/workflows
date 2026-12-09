@@ -8,11 +8,12 @@ Decisions are recorded in [`docs/adr`](docs/adr).
 
 ## Workflows
 
-| Workflow           | What                                                     | Inputs                                               |
-| ------------------ | -------------------------------------------------------- | ---------------------------------------------------- |
-| `dotnet-build.yml` | Restore, format check, build and test of a .NET solution | `working-directory`                                  |
-| `ghcr-push.yml`    | Build a Docker image and push it to GHCR                 | `working-directory`, `image`                         |
-| `aca-deploy.yml`   | Update an Azure Container App to a new image             | `environment`, `app-name`, `resource-group`, `image` |
+| Workflow              | What                                                         | Inputs                                               |
+| --------------------- | ------------------------------------------------------------ | ---------------------------------------------------- |
+| `dotnet-build.yml`    | Restore, format check, build and test of a .NET solution     | `working-directory`                                  |
+| `ghcr-push.yml`       | Build a Docker image and push it to GHCR                     | `working-directory`, `image`                         |
+| `aca-deploy.yml`      | Update an Azure Container App to a new image                 | `environment`, `app-name`, `resource-group`, `image` |
+| `terraform-check.yml` | Format check, init and validate of a Terraform configuration | `working-directory`, `terraform-version`             |
 
 ## Usage
 
