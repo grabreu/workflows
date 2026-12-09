@@ -33,7 +33,7 @@ Reusable GitHub Actions workflows for my projects.
 
 ## Verifying changes
 
-There is no build or test. After renaming or deleting a workflow, check that the `uses:` references in the calling repositories still resolve.
+CI runs actionlint and zizmor on every change to `.github/workflows`. After renaming or deleting a workflow, check that the `uses:` references in the calling repositories still resolve.
 
 ## Conventions
 
