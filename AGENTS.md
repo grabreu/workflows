@@ -37,6 +37,6 @@ CI runs actionlint and zizmor on every change to `.github/workflows`. After rena
 
 ## Conventions
 
-- Commits: [Conventional Commits](https://www.conventionalcommits.org) with the area as scope, e.g. `docs(api): update readme`.
+- Commits: [Conventional Commits](https://www.conventionalcommits.org) as `type: summary`, e.g. `docs: update readme`.
 - Branches: `<type>/<short-description>`, e.g. `docs/update-readme`.
 - Docs: update the relevant README when behavior, commands or configuration change.
