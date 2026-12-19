@@ -9,14 +9,15 @@ Docs: [`adr`](docs/adr).
 
 ## Workflows
 
-| Workflow               | What                                                         | Inputs                                                                        |
-| ---------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------- |
-| `dotnet-build.yml`     | Restore, format check, build and test of a .NET solution     | `working-directory`                                                           |
-| `ghcr-push.yml`        | Build a Docker image and push it to GHCR                     | `working-directory`, `image`                                                  |
-| `ef-bundle.yml`        | Build an EF Core migration bundle and upload it              | `working-directory`, `project`, `startup-project`, `context`, `artifact-name` |
-| `azuresql-migrate.yml` | Apply a migration bundle to an Azure SQL database            | `environment`, `artifact-name`, `server`, `database`                          |
-| `aca-deploy.yml`       | Update an Azure Container App to a new image                 | `environment`, `app-name`, `resource-group`, `image`                          |
-| `terraform-check.yml`  | Format check, init and validate of a Terraform configuration | `working-directory`, `terraform-version`                                      |
+| Workflow                 | What                                                         |
+| ------------------------ | ------------------------------------------------------------ |
+| `dotnet-build.yml`       | Restore, format check, build and test of a .NET solution     |
+| `dotnet-build-sonar.yml` | Format check, build, test coverage and SonarQube analysis    |
+| `ghcr-push.yml`          | Build a Docker image and push it to GHCR                     |
+| `ef-bundle.yml`          | Build an EF Core migration bundle and upload it              |
+| `azuresql-migrate.yml`   | Apply a migration bundle to an Azure SQL database            |
+| `aca-deploy.yml`         | Update an Azure Container App to a new image                 |
+| `terraform-check.yml`    | Format check, init and validate of a Terraform configuration |
 
 ## Usage
 
