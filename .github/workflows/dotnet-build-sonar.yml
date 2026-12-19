@@ -31,6 +31,8 @@ jobs:
 
     env:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      ORGANIZATION: ${{ inputs.organization }}
+      PROJECT_KEY: ${{ inputs.project-key }}
 
     steps:
       - name: Checkout repository
@@ -57,7 +59,7 @@ jobs:
 
       - name: Start analysis
         run: |
-          dotnet sonarscanner begin /o:${{ inputs.organization }} /k:${{ inputs.project-key }} \
+          dotnet sonarscanner begin /o:"$ORGANIZATION" /k:"$PROJECT_KEY" \
             /d:sonar.token="$SONAR_TOKEN" \
             /d:sonar.exclusions="**/Migrations/**" \
             /d:sonar.cs.vscoveragexml.reportsPaths=coverage.xml
