@@ -13,6 +13,7 @@ Docs: [`adr`](docs/adr).
 | ------------------------ | ------------------------------------------------------------ |
 | `dotnet-build.yml`       | Restore, format check, build and test of a .NET solution     |
 | `dotnet-build-sonar.yml` | Format check, build, test coverage and SonarQube analysis    |
+| `python-build.yml`       | Format check, lint, type check and test of a uv project      |
 | `ghcr-push.yml`          | Build a Docker image and push it to GHCR                     |
 | `ef-bundle.yml`          | Build an EF Core migration bundle and upload it              |
 | `azuresql-migrate.yml`   | Apply a migration bundle to an Azure SQL database            |
