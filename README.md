@@ -18,6 +18,7 @@ Docs: [`adr`](docs/adr).
 | `ef-bundle.yml`          | Build an EF Core migration bundle and upload it              |
 | `azuresql-migrate.yml`   | Apply a migration bundle to an Azure SQL database            |
 | `aca-deploy.yml`         | Update an Azure Container App to a new image                 |
+| `aca-job-deploy.yml`     | Update an Azure Container Apps job to a new image            |
 | `terraform-check.yml`    | Format check, init and validate of a Terraform configuration |
 
 ## Usage
