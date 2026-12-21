@@ -55,13 +55,13 @@ jobs:
       - name: Build migration bundle
         run: |
           dotnet ef migrations bundle \
-            --project "$PROJECT" \
-            --startup-project "$STARTUP_PROJECT" \
-            --context "$CONTEXT" \
+            -p "$PROJECT" \
+            -s "$STARTUP_PROJECT" \
+            -c "$CONTEXT" \
             --configuration Release \
             --self-contained \
-            --target-runtime linux-x64 \
-            --output efbundle
+            -r linux-x64 \
+            -o efbundle
 
       - name: Upload migration bundle
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
