@@ -47,7 +47,7 @@ jobs:
       - name: Update Container App image
         run: |
           az containerapp update \
-            -n "$APP_NAME" \
-            -g "$RESOURCE_GROUP" \
+            --name "$APP_NAME" \
+            --resource-group "$RESOURCE_GROUP" \
             --image "$IMAGE" \
-            -o none
+            --output none

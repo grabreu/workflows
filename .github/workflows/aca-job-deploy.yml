@@ -49,7 +49,7 @@ jobs:
       - name: Update Container Apps job image
         run: |
           az containerapp job update \
-            -n "$JOB_NAME" \
-            -g "$RESOURCE_GROUP" \
+            --name "$JOB_NAME" \
+            --resource-group "$RESOURCE_GROUP" \
             --image "$IMAGE" \
-            -o none
+            --output none
