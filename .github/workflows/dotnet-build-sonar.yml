@@ -1,5 +1,3 @@
-name: .NET build with SonarCloud
-
 on:
   workflow_call:
     inputs:
