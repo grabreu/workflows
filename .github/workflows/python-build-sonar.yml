@@ -1,0 +1,79 @@
+on:
+  workflow_call:
+    inputs:
+      working-directory:
+        required: true
+        type: string
+      install-playwright:
+        required: false
+        type: boolean
+        default: false
+      organization:
+        required: true
+        type: string
+      project-key:
+        required: true
+        type: string
+    secrets:
+      SONAR_TOKEN:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: python
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      ORGANIZATION: ${{ inputs.organization }}
+      PROJECT_KEY: ${{ inputs.project-key }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          working-directory: ${{ inputs.working-directory }}
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Install browser
+        if: inputs.install-playwright
+        run: uv run playwright install --with-deps chromium
+
+      - name: Verify formatting
+        run: uv run ruff format --check
+
+      - name: Lint
+        run: uv run ruff check
+
+      - name: Check types
+        run: uv run mypy
+
+      - name: Run tests
+        run: uv run --with pytest-cov==7.1.0 pytest --cov=src --cov-report=xml
+
+      - name: Analyze
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
+        with:
+          projectBaseDir: ${{ inputs.working-directory }}
+          args: >
+            -Dsonar.organization=${{ env.ORGANIZATION }}
+            -Dsonar.projectKey=${{ env.PROJECT_KEY }}
+            -Dsonar.sources=src
+            -Dsonar.tests=tests
+            -Dsonar.python.coverage.reportPaths=coverage.xml
