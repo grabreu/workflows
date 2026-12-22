@@ -7,7 +7,7 @@ Reusable GitHub Actions workflows for my projects.
 
 Docs: [`adr`](docs/adr).
 
-## Workflows
+## Available workflows
 
 | Workflow                 | What                                                         |
 | ------------------------ | ------------------------------------------------------------ |
