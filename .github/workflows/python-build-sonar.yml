@@ -74,6 +74,7 @@ jobs:
           args: >
             -Dsonar.organization=${{ env.ORGANIZATION }}
             -Dsonar.projectKey=${{ env.PROJECT_KEY }}
+            -Dsonar.projectName=${{ env.PROJECT_KEY }}
             -Dsonar.sources=src
             -Dsonar.tests=tests
             -Dsonar.python.coverage.reportPaths=coverage.xml
